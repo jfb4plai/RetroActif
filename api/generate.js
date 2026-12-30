@@ -58,8 +58,9 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: action === 'bulletin' ? 1200 : action === 'ameliorer' ? 600 : action === 'extract_corpus' ? 400 : 800,
+        model: 'claude-haiku-5-5',
+        thinking: { type: 'disabled' },
+        max_tokens: action === 'bulletin' ? 1600 : action === 'ameliorer' ? 800 : action === 'extract_corpus' ? 550 : 1100,
         system: systemPrompt,
         messages: [{ role: 'user', content: userMessage }],
       }),
@@ -74,6 +75,7 @@ export default async function handler(req, res) {
     }
 
     const data = await response.json()
+    if (data.stop_reason === 'refusal') return res.status(502).json({ error: "L’IA a refusé de traiter ce contenu. Reformulez votre demande." })
     const text = data.content?.[0]?.text ?? ''
 
     return res.status(200).json({ text })

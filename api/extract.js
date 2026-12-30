@@ -119,8 +119,9 @@ Ne commente pas.`
       method: 'POST',
       headers: HEADERS,
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 4096,
+        model: 'claude-haiku-5-5',
+        thinking: { type: 'disabled' },
+        max_tokens: 5600,
         system: `Tu vérifies la cohérence pédagogique d'un texte OCR issu d'un document scolaire FWB.
 Conserve les marqueurs [? ?] déjà présents.
 Ajoute [? mot suspect ?] uniquement sur des mots textuels manifestement incohérents avec le sens du document.
@@ -151,8 +152,9 @@ Ne modifie rien d'autre. Retourne le texte avec les seuls marqueurs justifiés.`
       method: 'POST',
       headers: HEADERS,
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 4096,
+        model: 'claude-haiku-5-5',
+        thinking: { type: 'disabled' },
+        max_tokens: 5600,
         system: `Tu résous les passages incertains [?..?] dans un texte scolaire FWB.
 
 Pour chaque marqueur [?texte douteux?], applique dans cet ordre :
@@ -194,8 +196,9 @@ Règles absolues :
       method: 'POST',
       headers: HEADERS,
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 4096,
+        model: 'claude-haiku-5-5',
+        thinking: { type: 'disabled' },
+        max_tokens: 5600,
         system: `Tu valides la qualité OCR d'un document scolaire en simulant la résolution des exercices.
 
 ALGORITHME GÉNÉRAL (applicable à tout document) :
